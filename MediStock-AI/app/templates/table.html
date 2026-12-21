@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h3>{{title}}</h3><p class="text-muted">{{note}}</p>
+<div class="d-flex gap-2 mb-2"><input id="find" class="form-control" placeholder="Filter rows (e.g. High)"><button class="btn btn-outline-secondary text-nowrap" id="csv">Download CSV</button></div>
+<div class="card p-2 table-responsive"><table class="table table-hover"><thead><tr>{% for c in columns %}<th>{{c.replace('_',' ')|capitalize}}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in rows %}<tr>{% for v in r %}<td>{% if v in ['High','Expired'] %}<span class="badge bg-danger">{{v}}</span>{% elif v=='Medium' %}<span class="badge bg-warning text-dark">{{v}}</span>{% elif v=='Low' %}<span class="badge bg-success">{{v}}</span>{% else %}{{v}}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% block script %}<script>
+find.oninput=()=>document.querySelectorAll('tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(find.value.toLowerCase()));
+csv.onclick=()=>{const text=[...document.querySelectorAll('tr')].filter(r=>!r.hidden).map(r=>[...r.cells].map(c=>'"'+c.textContent.trim().replaceAll('"','""')+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download='report.csv';a.click()}
+</script>{% endblock %}

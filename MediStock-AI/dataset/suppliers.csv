@@ -1,0 +1,7 @@
+supplier_id,name,phone,email,address
+1,Alpha Pharma Distributors,000-0000001,orders@supplier1.example,Sample address 1
+2,CareLine Medical Supply,000-0000002,orders@supplier2.example,Sample address 2
+3,Delta Health Traders,000-0000003,orders@supplier3.example,Sample address 3
+4,Evergreen Pharma,000-0000004,orders@supplier4.example,Sample address 4
+5,Prime Meds Wholesale,000-0000005,orders@supplier5.example,Sample address 5
+6,Unity Drug Agency,000-0000006,orders@supplier6.example,Sample address 6

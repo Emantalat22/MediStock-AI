@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h3>Dashboard</h3><p class="text-muted">Data as of {{today}} (synthetic)</p>
+<div class="row g-3">{% for k, v in cards.items() %}<div class="col-sm-6 col-xl-4"><div class="card p-3"><small class="text-muted">{{k}}</small><h3>{{v}}</h3></div></div>{% endfor %}</div>
+<div class="row g-3 mt-1"><div class="col-lg-8"><div class="card p-3"><h5>Units sold, last 60 days</h5><canvas id="sales"></canvas></div></div>
+<div class="col-lg-4"><div class="card p-3"><h5>Predicted 30-day demand</h5>{% for m in top %}<div class="d-flex justify-content-between border-bottom py-1"><span>{{m.name}}</span><b>{{m.forecast30|int}}</b></div>{% endfor %}</div></div></div>{% endblock %}
+{% block script %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>new Chart(document.getElementById('sales'),{type:'line',data:{labels:{{labels|tojson}},datasets:[{label:'Units',data:{{values|tojson}},borderColor:'#0f766e',tension:.3}]}})</script>{% endblock %}

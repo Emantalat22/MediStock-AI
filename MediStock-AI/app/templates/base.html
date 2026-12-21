@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediStock AI</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>body{background:#f4f7f8}.side{background:#0b3a4a;min-width:220px}.side a{color:#d7ecef;display:block;padding:.6rem 1rem;text-decoration:none;border-radius:8px}.side a:hover{background:#12596b}.card{border:0;border-radius:14px;box-shadow:0 2px 12px #0b3a4a14}</style></head>
+<body><div class="d-md-flex min-vh-100"><nav class="side p-3"><h4 class="text-white mb-4">✚ MediStock AI</h4>
+{% for url, name in [('/','Dashboard'),('/inventory','Medicine Inventory'),('/expiry','Expiry Monitor'),('/forecast','Demand Forecast'),('/restock','Stockout & Restocking'),('/suppliers','Suppliers'),('/models','Model Comparison'),('/logout','Log out')] %}<a href="{{url}}">{{name}}</a>{% endfor %}</nav>
+<main class="flex-grow-1 p-4" style="min-width:0">{% for m in get_flashed_messages() %}<div class="alert alert-info">{{m}}</div>{% endfor %}{% block content %}{% endblock %}</main></div>
+{% block script %}{% endblock %}</body></html>

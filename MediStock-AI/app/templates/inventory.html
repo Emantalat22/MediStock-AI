@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}{% set t %}<input type="hidden" name="token" value="{{session.token}}">{% endset %}
+<h3>Medicine Inventory</h3>
+<form class="d-flex gap-2 mb-3"><input class="form-control" name="q" value="{{q}}" placeholder="Search name or category"><button class="btn btn-primary">Search</button></form>
+<div class="row g-3 mb-3">
+<div class="col-lg-4"><form method="post" action="/medicine" class="card p-3 gap-2">{{t}}<h5>Add or edit medicine</h5>
+<select class="form-select" name="id" id="pick"><option value="">New medicine</option>{% for m in meds %}<option value="{{m.medicine_id}}" data-n="{{m.name}}" data-c="{{m.category}}" data-p="{{m.selling_price}}" data-s="{{m.supplier_id}}">Edit: {{m.name}}</option>{% endfor %}</select>
+<input class="form-control" name="name" placeholder="Name" required><input class="form-control" name="category" placeholder="Category" required>
+<input class="form-control" name="price" type="number" step="0.01" min="0.01" placeholder="Selling price" required>
+<select class="form-select" name="supplier">{% for s in suppliers %}<option value="{{s.supplier_id}}">{{s.name}}</option>{% endfor %}</select><button class="btn btn-success">Save</button></form></div>
+<div class="col-lg-4"><form method="post" action="/batch" class="card p-3 gap-2">{{t}}<h5>Add batch</h5>
+<select class="form-select" name="medicine">{% for m in meds %}<option value="{{m.medicine_id}}">{{m.name}}</option>{% endfor %}</select>
+<input class="form-control" name="number" placeholder="Batch number" required><label>Manufactured<input class="form-control" type="date" name="mfg" required></label><label>Expires<input class="form-control" type="date" name="expiry" required></label>
+<input class="form-control" type="number" name="quantity" min="1" placeholder="Quantity" required><input class="form-control" type="number" step="0.01" min="0.01" name="price" placeholder="Purchase price" required><button class="btn btn-success">Add batch</button></form></div>
+<div class="col-lg-4"><form method="post" action="/sell" class="card p-3 gap-2">{{t}}<h5>Record sale (FEFO)</h5>
+<select class="form-select" name="medicine">{% for m in meds %}<option value="{{m.medicine_id}}">{{m.name}}</option>{% endfor %}</select>
+<input class="form-control" type="number" name="quantity" min="1" placeholder="Quantity" required><button class="btn btn-primary">Sell</button></form></div></div>
+<div class="card p-2 table-responsive"><table class="table"><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Price</th><th>Batches (quantity, expiry)</th><th></th></tr>
+{% for m in meds %}<tr><td>{{m.name}}</td><td>{{m.category}}</td><td>{{m.stock|int}}</td><td>{{m.selling_price}}</td>
+<td><small>{% for b in batches if b.medicine_id==m.medicine_id %}{{b.batch_number}}: {{b.quantity}}, {{b.expiry_date}}<br>{% endfor %}</small></td>
+<td><form method="post" action="/delete/{{m.medicine_id}}" onsubmit="return confirm('Remove this medicine?')">{{t}}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% endfor %}</table></div>{% endblock %}
+{% block script %}<script>pick.onchange=()=>{const d=pick.selectedOptions[0].dataset,f=pick.form.elements;f.namedItem('name').value=d.n||'';f.category.value=d.c||'';f.price.value=d.p||'';if(d.s)f.supplier.value=d.s}</script>{% endblock %}
